@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f9f9f9;
+    padding: 30px;
+  }
+
+  h2, h1 {
+    text-align: center;
+    color: #333;
+  }
+
+  form {
+    max-width: 600px;
+    margin: 30px auto;
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 25px 30px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #555;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+  }
+
+  input[type="submit"] {
+    width: 100%;
+    background-color: #4CAF50;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  input[type="submit"]:hover {
+    background-color: #45a049;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 40px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  }
+
+  th, td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+  }
+
+  th {
+    background-color: #04AA6D;
+    color: white;
+    text-transform: capitalize;
+  }
+
+  tr:nth-child(even) {
+    background-color: #f9f9f9;
+  }
+
+  tr:hover {
+    background-color: #f1f1f1;
+  }
+
+  .action-buttons a {
+    margin-right: 10px;
+    padding: 6px 12px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 14px;
+    color: white;
+  }
+
+  .action-buttons .edit {
+    background-color: #3498db;
+  }
+
+  .action-buttons .delete {
+    background-color: #e74c3c;
+  }
+
+  .action-buttons a:hover {
+    opacity: 0.85;
+  }
+</style>
+
+<h2>Add Category</h2>
+
+<form action="" method="POST">
+  {% csrf_token %}
+  <label for="name">Name</label>
+  <input type="text" id="name" name="name" placeholder="Enter category name...">
+  <input type="submit" value="Submit">
+</form>
+
+<h1>Category List</h1>
+
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Actions</th>
+  </tr>
+  {% for i in category %}
+  <tr>
+    <td>{{ i.name }}</td>
+    <td class="action-buttons">
+      <a href="{% url 'categoryedit' i.id %}" class="edit">Edit</a>
+      <a href="{% url 'categorydelete' i.id %}" class="delete">Delete</a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

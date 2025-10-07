@@ -1,0 +1,168 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f9f9f9;
+      padding: 30px;
+    }
+
+    h1, h2 {
+      text-align: center;
+      color: #333;
+    }
+
+    form {
+      max-width: 600px;
+      margin: 30px auto;
+      background-color: #ffffff;
+      border-radius: 8px;
+      padding: 25px 30px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    label {
+      margin-top: 10px;
+      display: block;
+      font-weight: bold;
+      color: #555;
+    }
+
+  input[type="text"],
+  input[type="text"],
+  input[type="date"],
+  input[type="file"], select {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0 16px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+      transition: border-color 0.3s ease;
+    }
+
+    input[type="text"]:focus {
+      border-color: #4CAF50;
+      outline: none;
+    }
+
+    input[type="submit"] {
+      width: 100%;
+      background-color: #4CAF50;
+      color: white;
+      padding: 14px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #45a049;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 40px;
+      border-collapse: collapse;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #04AA6D;
+      color: white;
+      text-transform: capitalize;
+    }
+
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+
+    .action-buttons a {
+      display: inline-block;
+      margin-right: 8px;
+      padding: 6px 12px;
+      border-radius: 4px;
+      text-decoration: none;
+      color: white;
+      font-size: 14px;
+    }
+
+    .action-buttons .delete {
+      background-color: #e74c3c;
+    }
+
+    .action-buttons .edit {
+      background-color: #3498db;
+    }
+
+    .action-buttons a:hover {
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Add Author</h2>
+  <form action="" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <label for="name">Name</label>
+    <input type="text" id="name" name="name" placeholder="Your name..">
+
+    <label for="email">Email</label>
+    <input type="text" id="email" name="email" placeholder="Your email..">
+
+    <label for="biography">Biography</label>
+    <input type="text" id="biography" name="biography" placeholder="Your biography..">
+    <label for="author_image">author_image</label>
+    <input type="file" id="author_image" name="author_image" >
+
+    <input type="submit" value="Submit">
+  </form>
+
+  <h1>Author List</h1>
+  <table>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Biography</th>
+      <th>Created At</th>
+      <th>Actions</th>
+      <th>author_image</th>
+    </tr>
+    {% for i in author %}
+    <tr>
+      <td>{{ i.name }}</td>
+      <td>{{ i.email }}</td>
+      <td>{{ i.biography }}</td>
+      <td>{{ i.created_at }}</td>
+      <td>
+        
+        {% if i.author_image %}
+          <img src="{{i.author_image.url}}" height="200px" alt="">
+        {% endif %}
+          
+      </td>
+      <td class="action-buttons">
+        <a href="{% url 'authordelete' i.id %}" class="delete">Delete</a>
+        <a href="{% url 'authoredit' i.id %}" class="edit">Edit</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+
+</body>
+</html>
+{% endblock %}

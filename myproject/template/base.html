@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      margin: 0;
+      padding: 30px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f4f4;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 30px;
+    }
+
+    /* Navbar */
+    ul {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #333;
+    }
+
+    ul li {
+      float: left;
+    }
+
+    ul li a {
+      display: block;
+      color: white;
+      text-align: center;
+      padding: 14px 16px;
+      text-decoration: none;
+    }
+
+    ul li a:hover {
+      background-color: #111;
+    }
+
+    /* Cards */
+    .card-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 300px;
+      overflow: hidden;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .container {
+      padding: 16px;
+    }
+
+    .container h4 {
+      margin: 0 0 10px;
+      color: #333;
+    }
+
+    .container p {
+      margin: 4px 0;
+      color: #666;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+  {% include 'nav.html' %}
+
+  {% block body %}
+  <h2>Book Details</h2>
+
+  <div class="card-grid">
+    {% for i in book %} 
+    <div class="card">
+      {% if i.book_image %}
+        <img src="{{ i.book_image.url }}" alt="{{ i.title }}">
+      {% else %}
+        <img src="https://via.placeholder.com/300x200.png?text=No+Image" alt="No image">
+      {% endif %}
+      <div class="container">
+        <h4><b>{{ i.title }}</b></h4>
+        <p><strong>Author:</strong> {{ i.author }}</p>
+        <p><strong>Category:</strong> {{ i.categories }}</p>
+        <p><strong>Price:</strong> ${{ i.price }}</p>
+      </div>
+    </div>  
+    {% endfor %}
+  </div>
+  {% endblock body %}
+</body>
+</html>

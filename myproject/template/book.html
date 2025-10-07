@@ -1,0 +1,246 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f9f9f9;
+    padding: 30px;
+  }
+
+  h1, h2 {
+    text-align: center;
+    color: #333;
+  }
+
+  form {
+    max-width: 800px;
+    margin: 30px auto;
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 25px 30px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+    color: #555;
+  }
+
+  input[type="text"],
+  input[type="date"],
+  input[type="file"],
+  select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+  }
+
+  input:focus,
+  select:focus {
+    border-color: #4CAF50;
+    outline: none;
+  }
+
+  input[type="submit"],
+  button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 12px 20px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-size: 16px;
+  }
+
+  button:hover,
+  input[type="submit"]:hover {
+    background-color: #45a049;
+  }
+
+  .filter-form {
+    max-width: 600px;
+    margin: 20px auto;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .filter-form select {
+    flex: 1;
+  }
+
+  .filter-form button,
+  .filter-form a {
+    padding: 10px 16px;
+    text-decoration: none;
+    border-radius: 4px;
+    background-color: #3498db;
+    color: white;
+    text-align: center;
+    transition: background-color 0.3s ease;
+  }
+
+  .filter-form a:hover {
+    background-color: #2980b9;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 40px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  }
+
+  th, td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+  }
+
+  th {
+    background-color: #04AA6D;
+    color: white;
+    text-transform: capitalize;
+  }
+
+  tr:nth-child(even) {
+    background-color: #f9f9f9;
+  }
+
+  tr:hover {
+    background-color: #f1f1f1;
+  }
+
+  td img {
+    border-radius: 4px;
+  }
+
+  .action-buttons a {
+  display: inline-block;
+    margin-right: 8px;
+    padding: 6px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+    color: white;
+    font-size: 14px;
+  }
+  .action-buttons .delete {
+    background-color: #e74c3c;
+    margin: 0px,0px,0px,0px;
+  }
+
+  .action-buttons .edit {
+    background-color: #3498db;
+  }
+
+  .action-buttons a:hover {
+    opacity: 0.85;
+  }
+</style>
+
+<h2>Add a New Book</h2>
+<form action="" method="POST" enctype="multipart/form-data">
+  {% csrf_token %}
+  <label for="title">Title</label>
+  <input type="text" id="title" name="title" placeholder="Book title..">
+
+  <label for="description">Description</label>
+  <input type="text" id="description" name="description" placeholder="Book description..">
+
+  <label for="author">Author</label>
+  <select name="author" id="author">
+    <option value="">-- Select Author --</option>
+    {% for i in author_data %}
+      <option value="{{ i.id }}">{{ i.id }} - {{ i.name }}</option>
+    {% endfor %}
+  </select>
+
+  <label for="categories">Categories</label>
+  <select name="categories" id="categories">
+    <option value="">-- Select Category --</option>
+    {% for i in category_data %}
+      <option value="{{ i.id }}">{{ i.id }} - {{ i.name }}</option>
+    {% endfor %}
+  </select>
+
+  <label for="isbn">ISBN</label>
+  <input type="text" id="isbn" name="isbn" placeholder="ISBN..">
+
+  <label for="published_date">Published Date</label>
+  <input type="date" id="published_date" name="published_date">
+
+  <label for="total_pages">Total Pages</label>
+  <input type="text" id="total_pages" name="total_pages" placeholder="e.g. 320">
+
+  <label for="price">Price</label>
+  <input type="text" id="price" name="price" placeholder="e.g. 19.99">
+
+  <label for="book_image">Book Image</label>
+  <input type="file" id="book_image" name="book_image">
+
+  <input type="submit" value="Submit">
+</form>
+
+<div class="filter-form">
+  <form action="" method="get" style="display: flex; gap: 10px; width: 100%;">
+    <select name="title" id="select_title">
+      <option value="">-- Filter by Title --</option>
+      {% for i in book %}
+        <option value="{{ i }}" {% if i == select_title %}selected{% endif %}>{{ i }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit">Filter</button>
+   <button> <a href="{% url 'book' %}">Clear</a></button>
+  </form>
+</div>
+
+<h1>Book List</h1>
+
+<table>
+  <tr>
+    <th>Title</th>
+    <th>Description</th>
+    <th>Author</th>
+    <th>Categories</th>
+    <th>ISBN</th>
+    <th>Published Date</th>
+    <th>Total Pages</th>
+    <th>Price</th>
+    <th>Created At</th>
+    <th>Image</th>
+    <th>Actions</th>
+  </tr>
+  {% for i in book %}
+  <tr>
+    <td>{{ i.title }}</td>
+    <td>{{ i.description }}</td>
+    <td>{{ i.author }}</td>
+    <td>{{ i.categories }}</td>
+    <td>{{ i.isbn }}</td>
+    <td>{{ i.published_date }}</td>
+    <td>{{ i.total_pages }}</td>
+    <td>{{ i.price }}</td>
+    <td>{{ i.created_at }}</td>
+    <td>
+      {% if i.book_image %}
+        <img src="{{ i.book_image.url }}" height="50" alt="Book Image">
+      {% endif %}
+    </td>
+    <td class="action-buttons">
+      <a href="{% url 'bookedit' i.id %}" class="edit">Edit</a>
+      <a href="{% url 'bookdelete' i.id %}" class="delete">Delete</a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

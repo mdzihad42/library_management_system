@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f9f9f9;
+    padding: 30px;
+  }
+
+  h2 {
+    text-align: center;
+    color: #333;
+  }
+
+  form {
+    max-width: 600px;
+    margin: 30px auto;
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 25px 30px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  label {
+    margin-top: 10px;
+    display: block;
+    font-weight: bold;
+    color: #555;
+  }
+
+  input[type="text"],
+  input[type="date"],
+  input[type="file"],
+  select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+  }
+
+  input:focus {
+    border-color: #4CAF50;
+    outline: none;
+  }
+
+  input[type="submit"] {
+    width: 100%;
+    background-color: #4CAF50;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  input[type="submit"]:hover {
+    background-color: #45a049;
+  }
+</style>
+
+<h2>Edit Author</h2>
+
+<form action="" method="POST" enctype="multipart/form-data">
+  {% csrf_token %}
+  
+  <label for="name">Name</label>
+  <input type="text" id="name" name="name" value="{{ author_edit.name }}" placeholder="Your name..">
+
+  <label for="email">Email</label>
+  <input type="text" id="email" name="email" value="{{ author_edit.email }}" placeholder="Your email..">
+
+  <label for="biography">Biography</label>
+  <input type="text" id="biography" name="biography" value="{{ author_edit.biography }}" placeholder="Your biography..">
+
+  <label for="created_at">Created At</label>
+  <input type="date" id="created_at" name="created_at" value="{{ author_edit.created_at|date:'Y-m-d' }}">
+  <label for="author_image">author_image</label>
+    <input type="file" id="author_image" name="new_image" >
+    {% if i.author_image %}
+    <input type="text" value="{{i.author_image.url}}" name="old_image">
+          <img src="{{i.author_image.url}}" height="50px" alt="">
+        {% endif %}
+
+  <input type="submit" value="Update Author">
+</form>
+{% endblock %}
